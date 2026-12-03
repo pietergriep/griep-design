@@ -1,0 +1,38 @@
+---
+// Dev server only (injected in astro.config.mjs, never built): the wave loader in its
+// studio at localhost:4322/studio/loader. Tune it in the panel, drop an image on the page
+// for a backdrop, export PNGs from the Studio folder.
+import "../styles/global.css"
+import LoaderStudio from "./LoaderStudio.tsx"
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Loader · studio</title>
+    </head>
+    <body class="tune-page">
+        <a class="tune-back" href="/">← Portfolio</a>
+        <LoaderStudio client:only="react" />
+        <style is:global>
+            body.tune-page {
+                animation: none;
+                opacity: 1;
+            }
+            .tune-back {
+                position: fixed;
+                z-index: 1;
+                top: 20px;
+                left: 32px;
+                font-size: 14px;
+                color: rgb(140, 140, 140);
+                text-decoration: none;
+            }
+            .tune-back:hover {
+                color: rgb(20, 20, 20);
+            }
+        </style>
+    </body>
+</html>
